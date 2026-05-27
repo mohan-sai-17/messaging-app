@@ -1,0 +1,52 @@
+# ==========================================
+# Server
+# ==========================================
+server.port=8080
+
+# ==========================================
+# SQL Server Database (SSMS 19)
+# ==========================================
+#
+# SQL Server Authentication — dedicated app login
+# Create the login and database first (see README for SQL setup commands)
+spring.datasource.url=jdbc:sqlserver://localhost:1433;databaseName=messaging_db;encrypt=false;trustServerCertificate=true
+spring.datasource.username=messaging_user
+spring.datasource.password=YOUR_DB_PASSWORD
+spring.datasource.driver-class-name=com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+# ==========================================
+# JPA / Hibernate
+# ==========================================
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.SQLServerDialect
+
+# ==========================================
+# JWT Configuration
+# ==========================================
+# Must be a random hex string of at least 64 characters (256-bit minimum for HS256)
+# Generate one with: openssl rand -hex 32
+jwt.secret=CHANGE_THIS_TO_A_RANDOM_64_CHAR_HEX_STRING
+jwt.expiration=86400000
+
+# ==========================================
+# AWS S3 Configuration
+# Set aws.enabled=true and fill in credentials when you have an S3 bucket
+# ==========================================
+aws.enabled=false
+#aws.access-key=YOUR_AWS_ACCESS_KEY
+#aws.secret-key=YOUR_AWS_SECRET_KEY
+#aws.region=us-east-1
+#aws.s3.bucket=your-messaging-app-bucket
+
+# ==========================================
+# File Upload (for S3)
+# ==========================================
+spring.servlet.multipart.max-file-size=50MB
+spring.servlet.multipart.max-request-size=50MB
+
+# ==========================================
+# Logging
+# ==========================================
+logging.level.com.messaging=INFO
+logging.level.org.springframework.web.socket=INFO

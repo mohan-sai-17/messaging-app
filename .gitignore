@@ -1,0 +1,26 @@
+# Backend
+backend/target/
+backend/.mvn/
+backend/*.class
+backend/*.jar
+
+# Frontend
+frontend/node_modules/
+frontend/build/
+frontend/.env.local
+frontend/.env.production
+
+# Logs
+*.log
+*.log.err
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Secrets (never commit real credentials)
+backend/src/main/resources/application.properties
+backend/src/main/resources/application-prod.properties
+*.env
